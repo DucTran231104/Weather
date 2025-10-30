@@ -1,0 +1,327 @@
+$bg: #f4f7fb;
+$card-bg: #ffffff;
+$muted: #6b7280;
+$accent: #0ea5e9;
+$glass: rgba(255, 255, 255, 0.6);
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: $bg;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 18px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+
+    .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+
+        .logo {
+            font-size: 30px;
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #60a5fa, #7dd3fc);
+            color: white;
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.12);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .subtitle {
+            color: $muted;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+    }
+
+    .controls {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-end;
+
+        .control-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+
+            label {
+                font-size: 13px;
+                color: $muted;
+                display: flex;
+                gap: 6px;
+                align-items: center;
+
+                input,
+                select {
+                    padding: 8px 10px;
+                    border-radius: 8px;
+                    border: 1px solid #e6e9ef;
+                    outline: none;
+                    width: 110px;
+                }
+            }
+
+            .btn {
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: 1px solid rgba(15, 23, 42, 0.06);
+                background: $card-bg;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            .btn.primary {
+                background: linear-gradient(90deg, #06b6d4, #38bdf8);
+                color: white;
+                border: none;
+            }
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+
+            .theme-btn {
+                padding: 6px 8px;
+                border-radius: 8px;
+                font-size: 13px;
+                cursor: pointer;
+                background: transparent;
+                border: 1px solid transparent;
+            }
+
+            .theme-btn.active {
+                box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
+            }
+        }
+    }
+}
+
+/* Main layout */
+.main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* Cards */
+.card {
+    background: $card-bg;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 6px 20px rgba(12, 18, 36, 0.04);
+
+    .card-title {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .card-body {
+        .weather-icon {
+            font-size: 72px;
+            color: #0284c7;
+            margin-bottom: 14px;
+            transition: transform 0.3s ease, color 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+
+            &:hover {
+                transform: scale(1.1);
+                color: #0369a1;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+    }
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+
+    .current {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .big {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .temp {
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .unit {
+            color: $muted;
+            font-weight: 600;
+        }
+
+        .meta {
+            margin-top: 8px;
+            color: $muted;
+            font-size: 14px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    }
+
+    .stats .small-grid {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .stats .small-grid .stat-box {
+        background: linear-gradient(180deg, #fbfdff, #f3f9ff);
+        padding: 8px 10px;
+        border-radius: 8px;
+        min-width: 110px;
+    }
+
+    .mapcard {
+        text-align: left;
+        color: $muted;
+    }
+}
+
+/* Chart */
+.chart-section canvas {
+    width: 100% !important;
+}
+
+/* Table */
+.table-wrap {
+    overflow: auto;
+    max-height: 340px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eef2f7;
+    text-align: center;
+}
+
+thead th {
+    background: linear-gradient(90deg, #f8fafc, #eef2ff);
+    position: sticky;
+    top: 0;
+    font-weight: 700;
+}
+
+/* Footer */
+.foot {
+    text-align: center;
+    color: $muted;
+    padding: 10px 0;
+}
+
+/* Status */
+.status {
+    color: $muted;
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width:980px) {
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        align-items: stretch;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+}
+
+/* THEMES */
+/* Modern (default) */
+.theme-modern {
+    background: linear-gradient(180deg, #e6f4ff, #f7fbff);
+}
+
+/* Data theme (clean, white) */
+.theme-data {
+    background: #ffffff;
+
+    .logo {
+        background: linear-gradient(135deg, #64748b, #94a3b8);
+    }
+}
+
+/* Minimal theme */
+.theme-minimal {
+    background: #f8f9fb;
+    color: #111827;
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #e6e9ef;
+    }
+
+    .logo {
+        background: #111827;
+        color: white;
+    }
+}

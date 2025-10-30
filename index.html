@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open-Meteo — Weather Dashboard (3 Themes)(TranDuc)</title>
+
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (icons thời tiết) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Chart.js (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- SCSS đã biên dịch -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+
+<body class="theme-modern">
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo">☁️</div>
+                <div>
+                    <h1>Open-Meteo Dashboard</h1>
+                    <div class="subtitle">API: open-meteo.com — Example: Berlin (52.52, 13.41)</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-row">
+                    <label>Lat <input id="lat" type="number" step="0.01" value="52.52" /></label>
+                    <label>Lon <input id="lon" type="number" step="0.01" value="13.41" /></label>
+
+                    <label>Hours
+                        <select id="hoursSelect">
+                            <option value="24">24 Hours</option>
+                            <option value="48">48 Hours</option>
+                            <option value="168">168 Hours (7 days)</option>
+                            <option value="all">All</option>
+                        </select>
+                    </label>
+
+                    <button id="btnFetch" class="btn primary">Import Data</button>
+                    <button id="btnCSV" class="btn">Export CSV</button>
+                </div>
+
+                <div class="theme-switcher">
+                    <button data-theme="modern" class="btn theme-btn active">🌤 Modern</button>
+                    <button data-theme="data" class="btn theme-btn">📊 Data</button>
+                    <button data-theme="minimal" class="btn theme-btn">⚫ Minimal</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="overview">
+                <div class="card current">
+                    <div class="card-title">Present</div>
+                    <div class="card-body">
+                        <div id="weatherIcon" class="weather-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+
+                        </div>
+                        <div class="big">
+                            <div class="temp" id="curTemp">—</div>
+                            <div class="unit">°C</div>
+                        </div>
+                        <div class="meta">
+                            <div>Status: <span id="curStatus">—</span></div>
+                            <div>wind: <span id="curWind">—</span> m/s</div>
+                            <div>Wind direction: <span id="curWindDir">—</span> °</div>
+                            <div>Time: <span id="curTime">—</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stats">
+                    <div class="card-title">Hourly summary</div>
+                    <div class="card-body small-grid" id="summaryGrid">
+                        <!-- min/max/avg boxes injected -->
+                    </div>
+                </div>
+
+                <div class="card mapcard">
+                    <div class="card-title">Location</div>
+                    <div class="card-body">
+                        <div>Lat: <span id="showLat">52.52</span></div>
+                        <div>Lon: <span id="showLon">13.41</span></div>
+                        <div>Timezone: <span id="showTZ">auto</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <div class="card">
+                    <div class="card-title">Chart (Temperature & Wind)</div>
+                    <div class="card-body">
+                        <canvas id="weatherChart" height="120"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <div class="card">
+                    <div class="card-title"> hourly's Data</div>
+                    <div class="card-body">
+                        <div id="status" class="status">No data loaded yet</div>
+                        <div class="table-wrap">
+                            <table id="hourlyTable">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Temperature (°C)</th>
+                                        <th>Humidity (%)</th>
+                                        <th>Wind (m/s)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="foot">Built with Open-Meteo API • You can change theme, choose hours, export CSV.</footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
